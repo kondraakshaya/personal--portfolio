@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Akshaya's personal web development portfolio">
+    <meta name="theme-color" content="#2563eb">
+    <meta property="og:title" content="Akshaya | Portfolio">
+    <meta property="og:description" content="Explore Akshaya's web development portfolio, skills, and projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kondraakshaya.github.io/personal--portfolio/">
     <title>Akshaya | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +16,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <span aria-hidden="true">🌙</span>
     </button>
@@ -29,7 +36,7 @@
         <a href="#contact">Contact</a>
     </nav>
  
-    <main>
+    <main id="main-content" tabindex="-1">
         <section id="home">
             <h2>Welcome to My Portfolio</h2>
             <p>I enjoy learning web technologies and building useful, clear and accessible projects.</p>
@@ -91,13 +98,16 @@
             <h2>Contact Me</h2>
             <form id="contact-form" action="#" method="post" novalidate>
                 <label for="name">Name:</label>
-                <input id="name" name="name" type="text" placeholder="Enter your name" required>
+                <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" aria-describedby="name-error" required>
+                <p class="field-error" id="name-error" aria-live="polite"></p>
  
                 <label for="email">Email:</label>
-                <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" aria-describedby="email-error" required>
+                <p class="field-error" id="email-error" aria-live="polite"></p>
  
                 <label for="message">Message:</label>
-                <textarea id="message" name="message" placeholder="Enter your message" required></textarea>
+                <textarea id="message" name="message" placeholder="Enter your message" aria-describedby="message-error" required></textarea>
+                <p class="field-error" id="message-error" aria-live="polite"></p>
  
                 <p id="form-status" class="form-status" role="alert" aria-live="polite"></p>
                 <button type="submit">Submit</button>
